@@ -6,7 +6,7 @@ Welcome to the istanbul-tools wiki!
 |:---------------:|:----------:|:----------:|
 | # of validators |      4     |      7     |
 
-## Numbering
+## Numbering System
 
 Test cases are numbered with the format of `TA-B-CC-DD` where:
 
