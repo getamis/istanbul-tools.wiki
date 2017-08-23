@@ -1,2 +1,3 @@
 - Tests
-    - [Istanbul-BFT-Test-Specification](https://github.com/getamis/istanbul-tools/wiki/Istanbul-BFT-Test-Specification)
+    - [Istanbul BFT Test Specification](https://github.com/getamis/istanbul-tools/wiki/Istanbul-BFT-Test-Specification)
+    - [Istanbul BFT on Quorum Test Specification](https://github.com/getamis/istanbul-tools/wiki/Istanbul-BFT-on-Quorum-Test-Specification)
