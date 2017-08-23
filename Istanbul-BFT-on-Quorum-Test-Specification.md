@@ -71,3 +71,10 @@ Test cases are numbered with the format of `TA-B-CC-DD` where:
 | -- | -- | -- | -- |
 | QFS-07-01 | Consensus on gossip network | Run a weakly connected 3F+1 validator network, each validator connects to only one other validator. | Block should keep generating. |
 
+### Private transaction testing
+| Number | Item | Description | Expectation |
+| -- | -- | -- | -- |
+| QFS-08-1 | Constellation connection | Run a 3F+1 validator network | Each validator should have constellation connections to all other validators. |
+| QFS-08-2 | Sending private transaction | Add two nodes in the network and let them connect to each other with constellation network. Send private transaction from one node to another. | The receiving node should be able to see the transaction. |
+| QFS-08-3 | Private transaction decryption | Same as above setting. Let the receiving node decrypt the private transaction. | The receiving node should be able to see the private transaction data. |
+| QFS-08-4 | Encrypted private transaction | Add three nodes (A, B, C) in the network and let them connect to each other with constellation network. Let A send private transaction to B. | C should still be able to see the transaction, but the data is encrypted. |
