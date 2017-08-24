@@ -57,6 +57,8 @@ Test cases are numbered with the format of `TA-B-CC-DD` where:
 | Number | Item | Description | Expectation |
 | -- | -- | -- | -- |
 | TFS-05-01 | F faulty validators | In a 3F+1 network, setup F faulty validators and 2F+1 normal validators. | Blocks should keep generating. |
+| TFS-05-02 | F+1 faulty validators | In a 3F+1 network, setup F+1 faulty validators and 2F normal validators. | Blocks should stop generating. |
+
 
 ### Block synchronization testing
 
