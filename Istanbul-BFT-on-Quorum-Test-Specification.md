@@ -25,7 +25,7 @@ Test cases are numbered with the format of `TA-B-CC-DD` where:
 | QFS-01-01 | Blockchain initialization | Run `geth init` with proper `gensis.json` | Should run without fails.
 | QFS-01-02 | Run `geth` | Run `geth` after `geth init`. | Should run without fails. |
 | QFS-01-03 | Peer connection | Run `geth` with static validators should be able to connect to peers | `admin.peers` should return expected peers. |
-| QFS-01-04 | Consensus progress | Validator network should be able to generate blocks | Watch 100 blocks and each block should be created in 3 seconds. |
+| QFS-01-04 | Consensus progress | Validator network should be able to generate blocks | Watch 10 blocks and each block should be created in 3 seconds. |
 | QFS-01-05 | Round robin proposer selection | Validator network should pick proposers in round robin fashion | Watch 100 blocks and make sure each validator generates at least 20 blocks in a 4 validator network. |
 
 
