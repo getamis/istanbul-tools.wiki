@@ -1,4 +1,3 @@
-Welcome to the istanbul-tools wiki!
 # Istanbul BFT Test Specification
 ## Availability/Stress Testing
 
