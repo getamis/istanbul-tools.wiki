@@ -84,7 +84,7 @@ Test cases are numbered with the format of `TA-B-CC-DD` where:
 * Create Kubernetes cluster
 ```
 // Create resource group
-$ az resource group create \
+$ az group create \
     --name="istanbul-load-testing" \
     --location="southeastasia"
 ```
