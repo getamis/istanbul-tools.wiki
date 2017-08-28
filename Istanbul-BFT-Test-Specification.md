@@ -25,7 +25,7 @@ Test cases are numbered with the format of `TA-B-CC-DD` where:
 | TFS-01-02 | Run `geth` | Run `geth` after `geth init`. | Should run without fails. |
 | TFS-01-03 | Peer connection | Run `geth` with static validators should be able to connect to peers | `admin.peers` should return expected peers. |
 | TFS-01-04 | Consensus progress | Validator network should be able to generate blocks | Watch 10 blocks and each block should be created in 3 seconds. |
-| TFS-01-05 | Round robin proposer selection | Validator network should pick proposers in round robin fashion | Watch 100 blocks and make sure each validator generates at least 20 blocks in a 4 validator network. |
+| TFS-01-05 | Round robin proposer selection | Validator network should pick proposers in round robin fashion | Watch 12 blocks and make sure each validator generates at least 3 blocks in a 4 validator network. |
 
 
 
@@ -77,6 +77,37 @@ Test cases are numbered with the format of `TA-B-CC-DD` where:
 ---
 
 ## Load Testing
+
+### Preparation
+* Prepare Azure service principal
+
+* Create Kubernetes cluster
+```
+// Create resource group
+$ az resource group create \
+    --name="istanbul-load-testing" \
+    --location="southeastasia"
+```
+
+```
+// Create Azure container service with desired agent count
+$ az acs create --orchestrator-type=kubernetes \
+    --resource-group="istanbul-load-testing" \
+    --dns-prefix="amis-testing" \
+    --name="load-testing" \
+    --agent-count=3
+```
+
+```
+// Copy cluster credentials, URL format ${dns-prefix}-k8s-masters.${location}.cloudapp.azure.com
+$ scp azureuser@amis-testing-k8s-masters.southeastasia.cloudapp.azure.com:~/.kube/config ~/.kube/config
+```
+
+```
+// Test if your cluster works
+$ kubectl get nodes
+```
+---
 
 |                         |            |            |            |
 |:-----------------------:|:----------:|:----------:|:----------:|
