@@ -1,5 +1,5 @@
 # Istanbul BFT Test Specification
-## Availability/Stress Testing
+## Functional Testing
 
 |                 |            |            |
 |:---------------:|:----------:|:----------:|
@@ -120,7 +120,7 @@ $ kubectl get nodes
 
 | Number | Item | Description | Expectation |
 | -- | -- | -- | -- |
-| TPS-01-XX | Load testing | All possible permutation with above table | Watch 50 blocks and measure if all transactions are included. |
+| TPS-01-XX | Load testing | All possible permutations of entries in above table | Watch 50 blocks and measure if all transactions are included. |
 
 **Notes**:
 
