@@ -109,20 +109,18 @@ $ kubectl get nodes
 ```
 ---
 
+### Send a large number of transactions
+
 |                         |            |            |            |
 |:-----------------------:|:----------:|:----------:|:----------:|
-| # of validators         |      4     |     7      |            |
+| # of validators         |      4     |     7      |     10     |
 | Block gas limit         | 21000*1000 | 21000*2000 | 21000*3000 |
-| Transactions per second |     200    |    400     |    800     |
-| Time (seconds)          |     150    |    300     |    600     |
-
-### Send a large number of transactions
+| TxPool size             |    2048    |    8192    |   10240    |
+| Testing time (seconds)  |     150    |    300     |    600     |
 
 | Number | Item | Description | Expectation |
 | -- | -- | -- | -- |
-| TPS-01-01 | Load testing with 4 nodes | Run 4 validators for 150 seconds with 21000*1000 block gas limit and sending 200 transaction per second. | Watch 100 blocks and measure if average block time (3s) and size (?tx). |
-| TPS-01-02 | Load testing with 7 nodes | Run 7 validators for 300 seconds with 21000*2000 block gas limit and sending 400 transaction per second. | Watch 100 blocks and measure if average block time (?s) and size (?tx). |
-| TPS-01-03 | Load testing with 10 nodes | Run 10 validators for 600 seconds with 21000*3000 block gas limit and sending 800 transaction per second. | Watch 100 blocks and measure if average block time (?s) and size (?tx). |
+| TPS-01-XX | Load testing | All possible permutation with above table | Watch 50 blocks and measure if all transactions are included. |
 
 **Notes**:
 
