@@ -72,41 +72,6 @@ Test cases are numbered with the format of `TA-B-CC-DD` where:
 | -- | -- | -- | -- |
 | TFS-07-01 | Consensus on gossip network | Run a weakly connected 3F+1 validator network, each validator connects to only one other validator. | Block should keep generating. |
 
-
-
----
-
-## Load Testing
-
-### Preparation
-* Prepare Azure service principal
-
-* Create Kubernetes cluster
-```
-// Create resource group
-$ az group create \
-    --name="istanbul-load-testing" \
-    --location="southeastasia"
-```
-
-```
-// Create Azure container service with desired agent count
-$ az acs create --orchestrator-type=kubernetes \
-    --resource-group="istanbul-load-testing" \
-    --dns-prefix="amis-testing" \
-    --name="load-testing" \
-    --agent-count=3
-```
-
-```
-// Copy cluster credentials, URL format ${dns-prefix}-k8s-masters.${location}.cloudapp.azure.com
-$ scp azureuser@amis-testing-k8s-masters.southeastasia.cloudapp.azure.com:~/.kube/config ~/.kube/config
-```
-
-```
-// Test if your cluster works
-$ kubectl get nodes
-```
 ---
 
 ### Send a large number of transactions
