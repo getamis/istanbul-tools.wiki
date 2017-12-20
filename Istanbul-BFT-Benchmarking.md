@@ -10,6 +10,7 @@ You can check the number of nodes in kubernetes cluster by `kubectl get nodes`.
 
 ## Run load test
 The load test deploys 4 validators and uses `IBFT` consensus by default. Run load test as the following steps:
+
 NOTE: it might take few minutes to deploy and initial validators.
 ```
 $ git clone git@github.com:getamis/istanbul-tools.git
@@ -41,6 +42,7 @@ validator-3     1               Tue Dec 19 16:22:50 2017        DEPLOYED        
 3. Interrupt load test:
 
 Try `Ctrl+c` to interrupt the load test and clear remaining services.
+
 Use helm to force delete all resources.
 ```
 $ helm del --purge genesis-block static-nodes validator-0 validator-1 validator-2 validator-3
@@ -74,14 +76,15 @@ histogram tx/tps/response/all
 ## Load test arguments
 There are many test arguments in load test, try to input different values of arguments to test the performance.
 - Number of validators
-How many validators join in IBFT consensus. (default: 4)
+  - How many validators join in IBFT consensus. (default: 4)
+
 - Gas limit of block
-Gas limit sets the initial gas limit for the blocks to mine. (default: 31500000)
+  - Gas limit sets the initial gas limit for the blocks to mine. (default: 31500000)
 - Size of transaction pool
-The buffer size of transactions not mined yet. (default: 20480)
+  - The buffer size of transactions not mined yet. (default: 20480)
 - Rate of sending transaction
-The period in milliseconds to send transactions for each account. (default: 300)
-NOTE: the validator might run consensus slowly if sending transactions very fast. 
+  - The period in milliseconds to send transactions for each account. (default: 300)
+  - NOTE: the validator might run consensus slowly if sending transactions very fast. 
 The possible reason is there might be a lock mechanism of `StateDB` when verifying transaction and committing new consensus block at the same time.
 
 ## Reference:
